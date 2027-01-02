@@ -1,15 +1,15 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Klan Kaynak Takibi</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#25303f"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#241416"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20220%22%20width%3D%22200%22%20height%3D%22220%22%3E%3Cpath%20d%3D%22M100%206%20188%2036v70c0%2054-38%2088-88%20108C50%20194%2012%20160%2012%20106V36z%22%20fill%3D%22%231b2430%22%20stroke%3D%22%23ff8a4c%22%20stroke-width%3D%229%22/%3E%3Cg%20transform%3D%22rotate%28-35%20100%2072%29%22%3E%3Crect%20x%3D%2293%22%20y%3D%2258%22%20width%3D%2214%22%20height%3D%2274%22%20rx%3D%224%22%20fill%3D%22%23c9a27a%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2234%22%20width%3D%2268%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23f1f3f6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M58%20112h96v12c-18%202-30%209-32%2022l8%2014H78l8-14c-2-12-16-22-40-26v-8z%22%20fill%3D%22%23ffd24c%22/%3E%3Ctext%20x%3D%22100%22%20y%3D%22191%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23f1f3f6%22%3EQOPS%3C/text%3E%3C/svg%3E">
 <style>
-body{margin:0 auto;max-width:900px;padding:16px;font:16px system-ui,sans-serif;background:#25303f;color:#f1f3f6}
-h1{border-bottom:4px solid #ff8a4c;padding-bottom:8px}
-input,button,select{font:inherit;padding:10px;border-radius:4px;border:1px solid #66758c;background:#323f52;color:inherit;box-sizing:border-box}
+body{margin:0 auto;max-width:900px;padding:16px;font:16px system-ui,sans-serif;background:#241416;color:#f8eeee}
+h1{border-bottom:4px solid #ff5a5f;padding-bottom:8px}
+input,button,select{font:inherit;padding:10px;border-radius:4px;border:1px solid #6e474b;background:#3a2023;color:inherit;box-sizing:border-box}
 button{font-weight:700;margin:4px 4px 4px 0}label{display:block;margin:8px 0}label input,#noteIn,progress{width:100%}
-.wrap{overflow-x:auto}td,th{padding:8px;border-bottom:1px solid #66758c;white-space:nowrap;text-align:left}th{cursor:pointer}
-#msg{margin:0}#msg:not(:empty){position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#1b2430;border:2px solid #ff8a4c;border-radius:10px;padding:12px;max-height:40vh;overflow:auto;cursor:pointer}
-#note{border:2px solid #ff8a4c;padding:10px;white-space:pre-wrap}[hidden]{display:none!important}a{color:#ff8a4c}
+.wrap{overflow-x:auto}td,th{padding:8px;border-bottom:1px solid #6e474b;white-space:nowrap;text-align:left}th{cursor:pointer}
+#msg{margin:0}#msg:not(:empty){position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#180c0e;border:2px solid #ff5a5f;border-radius:10px;padding:12px;max-height:40vh;overflow:auto;cursor:pointer}
+#note{border:2px solid #ff5a5f;padding:10px;white-space:pre-wrap}[hidden]{display:none!important}a{color:#ff5a5f}
 </style></head><body>
 <select id="lang" style="float:right" aria-label="Language"><option value="tr">TR</option><option value="en">EN</option><option value="ru">RU</option><option value="nl">NL</option><option value="it">IT</option></select><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20220%22%20width%3D%22200%22%20height%3D%22220%22%3E%3Cpath%20d%3D%22M100%206%20188%2036v70c0%2054-38%2088-88%20108C50%20194%2012%20160%2012%20106V36z%22%20fill%3D%22%231b2430%22%20stroke%3D%22%23ff8a4c%22%20stroke-width%3D%229%22/%3E%3Cg%20transform%3D%22rotate%28-35%20100%2072%29%22%3E%3Crect%20x%3D%2293%22%20y%3D%2258%22%20width%3D%2214%22%20height%3D%2274%22%20rx%3D%224%22%20fill%3D%22%23c9a27a%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2234%22%20width%3D%2268%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23f1f3f6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M58%20112h96v12c-18%202-30%209-32%2022l8%2014H78l8-14c-2-12-16-22-40-26v-8z%22%20fill%3D%22%23ffd24c%22/%3E%3Ctext%20x%3D%22100%22%20y%3D%22191%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23f1f3f6%22%3EQOPS%3C/text%3E%3C/svg%3E" alt="QOPS klan logosu" style="display:block;width:120px;margin:0 auto">
 <h1></h1><p id="msg" role="status"></p>
@@ -154,7 +154,7 @@ auth.onAuthStateChanged(async u=>{
 let en=false;try{en=["en","ru","nl","it"].includes(localStorage.getItem("lang"))}catch(e){}
 const box=document.createElement("details"),head=document.createElement("summary"),text=document.createElement("p"),edit=document.createElement("div"),area=document.createElement("textarea"),ok=document.createElement("button");
 head.textContent=en?R("📜 Clan rules"):"📜 Klan kuralları";head.style.fontWeight="700";
-box.style.cssText="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
+box.style.cssText="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";
 text.style.whiteSpace="pre-wrap";
 area.rows=8;area.maxLength=3000;area.placeholder=en?R("One rule per line"):"Her satıra bir kural yaz";
 area.style.cssText="width:100%;box-sizing:border-box;font:inherit";
@@ -277,7 +277,7 @@ pick.onchange=async()=>{
 (()=>{
 const b=document.createElement("button"),a=document.createElement("textarea");
 b.textContent=T("📋 Hatırlatma mesajını kopyala","📋 Copy reminder message");
-a.rows=8;a.readOnly=true;a.hidden=true;a.style.cssText="width:100%;box-sizing:border-box;font:inherit;background:#323f52;color:inherit";
+a.rows=8;a.readOnly=true;a.hidden=true;a.style.cssText="width:100%;box-sizing:border-box;font:inherit;background:#3a2023;color:inherit";
 document.getElementById("info").after(b,a);
 b.onclick=async()=>{
   const late=members.filter(m=>!m.at||week(m.at.toMillis())!==week(Date.now())).map(m=>m.name).sort((x,y)=>x.localeCompare(y,"tr"));
@@ -291,7 +291,7 @@ auth.onAuthStateChanged(()=>{a.hidden=true;a.value=""});
 </script>
 <script>
 (()=>{
-const css="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
+const css="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";
 const full="width:100%;margin:4px 0";
 const app=document.getElementById("app");
 const ev=el("div"),evText=el("div"),evEdit=el("div"),evName=el("input"),evTime=el("input");
@@ -340,7 +340,7 @@ function chart(){
   const xy=vals.map((v,i)=>[8+i*(W-16)/(vals.length-1),H-8-(hi===lo?.5:(v-lo)/(hi-lo))*(H-16)]);
   const ns="http://www.w3.org/2000/svg",make=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
   const svg=make("svg",{viewBox:"0 0 "+W+" "+H,width:"100%",role:"img","aria-label":show(c)});
-  svg.append(make("polyline",{points:xy.join(" "),fill:"none",stroke:"#ff8a4c","stroke-width":2.5}),...xy.map(([x,y])=>make("circle",{cx:x,cy:y,r:3,fill:"#ffd24c"})));
+  svg.append(make("polyline",{points:xy.join(" "),fill:"none",stroke:"#ff5a5f","stroke-width":2.5}),...xy.map(([x,y])=>make("circle",{cx:x,cy:y,r:3,fill:"#ffd24c"})));
   const date=t=>new Date(t).toLocaleDateString(LOC,{day:"2-digit",month:"2-digit"});
   hisBox.replaceChildren(el("div",T("En yüksek: ","Highest: ")+fmt(c,hi)),svg,el("div",T("En düşük: ","Lowest: ")+fmt(c,lo)),
     el("small",date(pts[0].t)+" → "+date(pts[pts.length-1].t)+" · "+T("Son: ","Latest: ")+fmt(c,vals[vals.length-1])));
@@ -368,7 +368,7 @@ auth.onAuthStateChanged(async u=>{
 <script>
 (()=>{
 const d=document.createElement("details"),h=el("summary",T("❓ Nasıl kullanılır","❓ How to use")),o=document.createElement("ol");
-d.style.cssText="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";h.style.fontWeight="700";
+d.style.cssText="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";h.style.fontWeight="700";
 o.append(...[
 T("İlk kez geliyorsan e-posta ve şifre (en az 6 karakter) yazıp \"Hesap oluştur\"a bas. Sonraki girişlerde \"Giriş yap\"ı kullan.","First time: type your email and a password (min. 6 characters), then tap \"Create account\". Next time use \"Sign in\"."),
 T("\"▶ Kaynaklarım\"a basıp aç ve \"Oyundaki adın\" kutusuna adını yaz.","Tap \"▶ My resources\" to open it and type your name in \"Your game name\"."),
@@ -384,7 +384,7 @@ d.append(h,o);document.getElementById("login").before(d);
 </script>
 <script>
 (()=>{
-const css="background:#323f52;border-radius:8px;padding:12px;margin:12px 0",full="width:100%;margin:4px 0;box-sizing:border-box;font:inherit";
+const css="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0",full="width:100%;margin:4px 0;box-sizing:border-box;font:inherit";
 const admin=document.getElementById("admin");
 const power=el("details"),powerList=el("div");
 power.style.cssText=css;const ph=el("summary",T("⚔️ Güç sıralaması (ilk 10)","⚔️ Power ranking (top 10)"));ph.style.fontWeight="700";power.append(ph,powerList);
@@ -463,7 +463,7 @@ const eye=btn(T("👁 Şifreyi göster","👁 Show password"),()=>{
   const p=document.getElementById("pass"),on=p.type==="password";p.type=on?"text":"password";
   eye.textContent=on?T("🙈 Şifreyi gizle","🙈 Hide password"):T("👁 Şifreyi göster","👁 Show password")});
 eye.type="button";document.getElementById("pass").closest("label").after(eye);
-const css="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
+const css="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";
 const status=el("div"),box=el("details"),head=el("summary",T("🎯 Klan hedefleri ve katkım","🎯 Clan goals and my share")),list=el("div");
 status.style.cssText=box.style.cssText=css;head.style.fontWeight="700";box.append(head,list);
 document.getElementById("app").querySelector("h2").before(status,box);
@@ -515,7 +515,7 @@ const DAYS=[null,
 ["Çekiç (ekipman üret), teknoloji ağacı, yumurta çıkar, evcil hayvan/yumurta birleştir","Hammers (forge), tech tree, hatch eggs, merge pets/eggs"],
 ["Dövüş günü","Fight day"]];
 const box=document.createElement("div");
-box.style.cssText="background:#323f52;border:2px solid #ff8a4c;border-radius:8px;padding:12px;margin:12px 0";
+box.style.cssText="background:#3a2023;border:2px solid #ff5a5f;border-radius:8px;padding:12px;margin:12px 0";
 document.getElementById("app").prepend(box);
 function draw(){
   const now=new Date(),u=now.getUTCDay(),d=u===0?6:u-1;
@@ -534,7 +534,7 @@ draw();setInterval(draw,30000);
 (()=>{
 const DEF={"çekiç":3,"beceri bileti":6.47,"birleştirilecek beceri":225,"zindan anahtarı":5400,"altın":0.027,"elmas":50,"binek anahtarı":13.04,"birleştirilecek yumurta":1250,"binek birleştirme":600};
 const box=el("details"),head=el("summary",T("🧮 Tahmini savaş puanı","🧮 Estimated war points")),edit=el("div"),fields=el("div"),list=el("div");
-box.style.cssText="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";head.style.fontWeight="700";
+box.style.cssText="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";head.style.fontWeight="700";
 let saved={},lead=false,dirty=false;
 const key=c=>name(c).trim().toLocaleLowerCase("tr");
 const rate=(c,r)=>{const k=key(c);if(r&&k==="beceri bileti"&&r.s>0)return 225*5/r.s;if(r&&k==="binek anahtarı"&&r.mc>0)return 600*(r.mn||1)*(1+(r.mx||0)/100)/r.mc;if(r&&k==="yumurta kabuğu"&&r.er>0)return r.er*(1+(r.ex||0)/100)/(r.ec||100);return saved[k]??DEF[k]??0};
@@ -572,9 +572,9 @@ function drawWho(){
   if(!who.open)return;
   const u=new Date().getUTCDay(),d=u===1?1:u===0?6:u-1,q=document.getElementById("find").value.toLocaleLowerCase("tr");
   whoList.replaceChildren(...[...members].sort((a,b)=>String(a.name).localeCompare(String(b.name),"tr")).filter(m=>String(m.name).toLocaleLowerCase("tr").includes(q)).map(m=>{
-    const p=el("details"),v=m.v||{},r=m.r||{};p.style.cssText="border-top:1px solid #66758c;padding:8px 0";
+    const p=el("details"),v=m.v||{},r=m.r||{};p.style.cssText="border-top:1px solid #6e474b;padding:8px 0";
     const h=el("summary",m.name);h.style.fontWeight="700";p.open=opened.has(m.id);p.ontoggle=()=>p.open?opened.add(m.id):opened.delete(m.id);
-    const row=(k,x)=>el("div",k+": "+x),head=t=>{const e=el("div",t);e.style.cssText="margin-top:8px;color:#ff8a4c;font-weight:700";return e};
+    const row=(k,x)=>el("div",k+": "+x),head=t=>{const e=el("div",t);e.style.cssText="margin-top:8px;color:#ff5a5f;font-weight:700";return e};
     const today=d===6?0:Math.round(cols.filter(c=>WAR[d].includes(key(c))).reduce((s,c)=>s+(v[c]||0)*dayRate(c,m.r,d),0));
     const info=[["fl",T("Demirhane seviyesi","Forge level")],["sl",T("Beceri çağırma seviyesi","Skill summon level")],["ml",T("Binek çağırma seviyesi","Mount summon level")],["pl",T("Evcil hayvan çağırma seviyesi","Pet summon level")],["s",T("Beceri Çağır x5 (bilet)","Skill Summon x5 (tickets)")],["mc",T("Binek Çağır (anahtar)","Mount Summon (keys)")],["mn",T("Binek çağırma adedi","Mounts per summon")],["mx",T("Ekstra binek şansı %","Extra mount chance %")],["ec",T("Yumurta Çağır x1 (kabuk)","Egg Summon x1 (shells)")],["ex",T("Ekstra yumurta şansı %","Extra egg chance %")],["er",T("Yumurta türü puanı","Egg rarity points")]];
     p.append(h,row(T("Son giriş","Last entry"),m.at?m.at.toDate().toLocaleString(LOC,{dateStyle:"short",timeStyle:"short"}):"—"),
@@ -585,9 +585,9 @@ function drawWho(){
 }
 who.ontoggle=drawWho;
 document.getElementById("find").addEventListener("input",drawWho);
-const today=el("div");today.style.cssText="margin:14px 0;border:1px solid #ff8a4c;border-radius:8px;padding:10px";
+const today=el("div");today.style.cssText="margin:14px 0;border:1px solid #ff5a5f;border-radius:8px;padding:10px";
 const my=el("details"),myHead=el("summary",T("👤 Benim bölümüm","👤 My section")),total=el("b");
-my.style.cssText=box.style.cssText+";border:2px solid #ff8a4c";myHead.style.fontWeight="700";
+my.style.cssText=box.style.cssText+";border:2px solid #ff5a5f";myHead.style.fontWeight="700";
 const cost=el("input"),age=el("select");cost.type="number";cost.min=50;cost.max=200;cost.placeholder="174";
 [["",T("Seçilmedi (3 puan sayılır)","Not set (counted as 3)")],["1",T("1 puan: İlkel – Erken Modern","1 point: Primitive – Early Modern")],["2",T("2 puan: Modern – Yıldızlararası","2 points: Modern – Interstellar")],["3",T("3 puan: Çoklu Evren ve üstü","3 points: Multiverse and above")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;age.append(o)});
 cost.style.cssText=age.style.cssText="width:100%;box-sizing:border-box";
@@ -605,11 +605,11 @@ const fl=el("input");fl.type="number";fl.min=0;fl.style.cssText=cost.style.cssTe
 const f1=el("label",T("Demirhane seviyen","Your forge level"));f1.append(fl);
 const lv=(tr,eng)=>{const i=el("input"),l=el("label",T(tr,eng));i.type="number";i.min=0;i.style.cssText=cost.style.cssText;l.append(i);return [i,l]};
 const [sl,s0]=lv("Beceri çağırma seviyesi (Sv.)","Skill summon level (Lv.)"),[ml,m0]=lv("Binek çağırma seviyesi (Sv.)","Mount summon level (Lv.)"),[pl,p0]=lv("Evcil hayvan çağırma seviyesi (Sv.)","Pet summon level (Lv.)");
-const title=t=>{const h=el("h3",t);h.style.cssText="margin:14px 0 4px;border-bottom:1px solid #66758c";return h};
+const title=t=>{const h=el("h3",t);h.style.cssText="margin:14px 0 4px;border-bottom:1px solid #6e474b";return h};
 my.append(myHead,el("p",T("Kendi değerlerini gir; puanın bunlara göre hesaplanır. Bunları sen ve yöneticiler görür.","Enter your own values; your points are calculated from them. You and the admins can see them.")), title(T("🔨 Demirhane","🔨 Forge")),f1,title(T("🎟️ Beceriler","🎟️ Skills")),s0,l1,title(T("🐎 Binekler","🐎 Mounts")),m0,l3,l4,l5,title(T("🥚 Yumurtalar","🥚 Eggs")),p0,e1,e2,e3,el("small",T("Değiştirdikten sonra Kaydet'e bas.","Press Save after changing.")),today,total);
 document.getElementById("save").before(my);
 const wkBox=el("div"),wkSum=el("b"),wkNote=el("small",T("Her kaynak bir kez, en çok puan verdiği günde sayılır. Tahmindir.","Each resource is counted once, on its highest-scoring day. An estimate."));
-wkBox.style.cssText="margin:10px 0;border:1px solid #ff8a4c;border-radius:8px;padding:10px";wkNote.style.display="block";wkBox.append(wkSum,wkNote);
+wkBox.style.cssText="margin:10px 0;border:1px solid #ff5a5f;border-radius:8px;padding:10px";wkNote.style.display="block";wkBox.append(wkSum,wkNote);
 document.getElementById("form").after(wkBox);
 const G="altın",D="elmas",H="çekiç",Z="zindan anahtarı",S1="beceri bileti",S2="birleştirilecek beceri",M1="binek anahtarı",M2="binek birleştirme",E1="yumurta kabuğu",E2="birleştirilecek yumurta",P="yeşil tüp";
 const WAR={1:[H,Z,S1,S2],2:[G,D,M1,M2,P],3:[H,S1,S2,E1,E2],4:[G,D,Z,M1,M2],5:[H,P,E1,E2],6:[]};
@@ -682,7 +682,7 @@ document.addEventListener("qops-filled",()=>{wrap.open=true});
 <script>
 (()=>{
 const box=el("details"),head=el("summary",T("💬 Klan sohbeti","💬 Clan chat")),list=el("div"),info=el("small",""),input=el("input"),send=el("button",T("Gönder","Send"));
-box.id="chat";box.style.cssText="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";head.style.fontWeight="700";
+box.id="chat";box.style.cssText="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";head.style.fontWeight="700";
 list.style.cssText="max-height:320px;overflow-y:auto;margin:8px 0;overflow-wrap:anywhere";
 input.maxLength=300;input.placeholder=T("Mesaj yaz","Write a message");input.style.cssText="width:100%;box-sizing:border-box;margin:0 0 6px";send.type="button";info.style.display="block";
 box.append(head,list,input,send,info);document.getElementById("pair").after(box);
@@ -695,7 +695,7 @@ box.ontoggle=()=>{
     const docs=q.docs.slice().reverse();
     list.replaceChildren(...(docs.length?docs.map(d=>{
       const m=d.data(),row=el("div"),who=el("b",m.name+" "),time=el("small",m.at?m.at.toDate().toLocaleString(LOC,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"…");
-      row.style.cssText="border-top:1px solid #66758c;padding:6px 0";row.append(who,time,el("div",m.text));
+      row.style.cssText="border-top:1px solid #6e474b;padding:6px 0";row.append(who,time,el("div",m.text));
       if(leader||m.uid===u.uid){const x=el("button",T("Sil","Delete"));x.type="button";x.style.cssText="font-size:12px;padding:2px 8px";
         x.onclick=()=>{if(confirm(T("Mesaj silinsin mi?","Delete this message?")))db.doc("chat/"+d.id).delete().catch(closed)};row.append(x)}
       return row}):[el("div",T("Henüz mesaj yok.","No messages yet."))]));
@@ -785,7 +785,7 @@ auth.onAuthStateChanged(async u=>{
 </script>
 <script>
 (()=>{
-const css="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
+const css="background:#3a2023;border-radius:8px;padding:12px;margin:12px 0";
 const when=t=>new Date(t).toLocaleDateString(LOC,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
 const section=title=>{const box=el("details"),head=el("summary",title),body=el("div");box.style.cssText=css;head.style.fontWeight="700";box.append(head,body);box.hidden=true;return[box,head,body]};
 const chatHead=document.querySelector("#chat>summary"),chatTitle=chatHead.textContent;
@@ -808,7 +808,7 @@ const drawSpent=()=>{
       cols.filter(c=>!isPow(c)).forEach(c=>{const d=(h[i-1].v[c]||0)-(h[i].v[c]||0);if(d>0)used[c]=(used[c]||0)+d})}
     return{n:m.name+(daily&&since&&since<start?" ("+T("önceki kayıt ","previous save ")+when(since)+")":""),list:Object.keys(used).map(c=>show(c)+": "+fmt(c,used[c]))};
   }).filter(x=>x.list.length).sort((a,b)=>a.n.localeCompare(b.n,"tr"));
-  uList.replaceChildren(...(rows.length?rows.map(x=>{const d=el("div");d.style.cssText="border-top:1px solid #66758c;padding:6px 0";d.append(el("b",x.n),el("div",x.list.join(" · ")));return d}):[el("div",T("Harcama görünmüyor.","No spending recorded."))]));
+  uList.replaceChildren(...(rows.length?rows.map(x=>{const d=el("div");d.style.cssText="border-top:1px solid #6e474b;padding:6px 0";d.append(el("b",x.n),el("div",x.list.join(" · ")));return d}):[el("div",T("Harcama görünmüyor.","No spending recorded."))]));
 };
 uWeek.onchange=drawSpent;
 let stops=[],timers=[],people=[],seen={},results={},note="";
@@ -883,7 +883,7 @@ auth.onAuthStateChanged(async u=>{
 #form label:first-child{grid-column:1/-1}
 #form input{width:100%;min-width:0;box-sizing:border-box;margin:2px 0 0;padding:7px 8px}
 #pair{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:stretch}
-#pair>details{flex:1 1 0;min-width:0;margin:0;border:2px solid #ff8a50;border-radius:12px;box-sizing:border-box}
+#pair>details{flex:1 1 0;min-width:0;margin:0;border:2px solid #ff5a5f;border-radius:12px;box-sizing:border-box}
 #pair>details[open]{flex-basis:100%}
 #pair>details>summary{cursor:pointer;display:flex;align-items:center;gap:6px;min-height:52px;padding:0 8px;font-size:15px;font-weight:700;list-style:none}
 #pair>details>summary::-webkit-details-marker{display:none}
