@@ -1,4 +1,8 @@
 window.IT={
+"📉 Daily and weekly spending":"📉 Spesa giornaliera e settimanale",
+"Today":"Oggi",
+"Yesterday":"Ieri",
+"previous save ":"salvataggio precedente ",
 "📉 Weekly spending":"📉 Spesa settimanale",
 "This week":"Questa settimana",
 "Last week":"Settimana scorsa",

@@ -24,9 +24,9 @@ button{font-weight:700;margin:4px 4px 4px 0}label{display:block;margin:8px 0}lab
 <div class="lead" hidden><select id="pick"></select><input id="num" type="number" min="0"><button id="goal" data-t="Hedef koy|Set goal"></button>
 <h2 data-t="Kaynak başlıkları|Resource names"></h2><div id="heads"></div><input id="res" maxlength="30"><button id="add" data-t="Kaynak ekle|Add resource"></button></div></div></section>
 <p><a href="gizlilik.html" data-t="Gizlilik politikası|Privacy policy"></a></p>
-<script src="nl.js?v=2"></script>
-<script src="it.js?v=2"></script>
-<script src="ru.js?v=4"></script>
+<script src="nl.js?v=3"></script>
+<script src="it.js?v=3"></script>
+<script src="ru.js?v=5"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -118,7 +118,8 @@ $("save").onclick=async()=>{
     if(!leader){n=o&&o.at&&day(o.at.toMillis())===day(Date.now())?(o.n||0)+1:1;
       }
     const w=week(Date.now()),b=o&&o.bw===w&&o.b?o.b:{...(o?o.v:mine.v)};
-    const h=[...(o&&Array.isArray(o.h)?o.h:[]).filter(e=>day(e.t)!==day(Date.now())),{t:Date.now(),v:{...mine.v}}].slice(-30);
+    const old=o&&Array.isArray(o.h)?o.h:[],utc=t=>new Date(t).toISOString().slice(0,10),today=old.filter(e=>utc(e.t)===utc(Date.now()));
+    const h=[...old.filter(e=>utc(e.t)!==utc(Date.now())),...today.slice(0,1),{t:Date.now(),v:{...mine.v}}].slice(-40);
     await ref.set({name:mine.name,v:{...mine.v},p:o?o.v:{},at:firebase.firestore.FieldValue.serverTimestamp(),n,bw:w,b,h,r:mine.r||{}});
     say(T("Kaydedildi.","Saved."));
   }catch(e){if(e.code==="permission-denied"&&!leader)say(T("Kaydedilemedi: izin verilmedi. Yöneticiye haber ver.","Not saved: permission denied. Please tell the leader."));else err(e)}
@@ -333,7 +334,7 @@ function publish(){
 const options=sel=>{const old=sel.value;sel.replaceChildren(...cols.map(c=>{const o=el("option",show(c));o.value=c;return o}));if(cols.includes(old))sel.value=old};
 topPick.onchange=()=>{best={w:0,col:topPick.value,list:[]};publish()};
 function chart(){
-  const c=hisPick.value,pts=history.filter(x=>x&&x.v&&x.t&&x.v[c]!=null);
+  const c=hisPick.value,pts=history.filter(x=>x&&x.v&&x.t&&x.v[c]!=null).filter((x,i,a)=>!a[i+1]||day(a[i+1].t)!==day(x.t));
   if(pts.length<2)return hisBox.replaceChildren(el("p",T("Grafik için en az 2 farklı günde kayıt gerekli.","Entries on at least 2 different days are needed.")));
   const vals=pts.map(x=>x.v[c]),lo=Math.min(...vals),hi=Math.max(...vals),W=300,H=120;
   const xy=vals.map((v,i)=>[8+i*(W-16)/(vals.length-1),H-8-(hi===lo?.5:(v-lo)/(hi-lo))*(H-16)]);
@@ -794,17 +795,18 @@ const who=el("select"),which=el("select"),pts=el("input"),out=el("div");
 [[0,T("Bu savaş (ya da son biten)","This war (or the last one)")],[1,T("Bir önceki savaş","The war before")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;which.append(o)});
 pts.inputMode="numeric";pts.placeholder=T("Gerçek puan, ör. 288954","Actual points, e.g. 288954");
 const warStart=back=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-((d.getUTCDay()+5)%7+7*back)*864e5};
-const [uBox,,uBody]=section(T("📉 Haftalık harcama","📉 Weekly spending")),uWeek=el("select"),uList=el("div");
-[[0,T("Bu hafta","This week")],[1,T("Geçen hafta","Last week")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;uWeek.append(o)});
+const [uBox,,uBody]=section(T("📉 Günlük ve haftalık harcama","📉 Daily and weekly spending")),uWeek=el("select"),uList=el("div");
+[["d0",T("Bugün","Today")],["d1",T("Dün","Yesterday")],["w0",T("Bu hafta","This week")],["w1",T("Geçen hafta","Last week")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;uWeek.append(o)});
 uBody.append(el("p",T("Üyelerin kayıtlarında azalan kaynaklar. Hangi gün harcandığını göstermez.","Resources that went down between members' saves. It does not show which day they were spent.")),uWeek,uList);
 document.getElementById("admin").append(uBox);
 const drawSpent=()=>{
-  const start=warStart(+uWeek.value),end=start+7*864e5;
+  const daily=uWeek.value[0]==="d",back=+uWeek.value[1],now=Date.now();
+  const start=daily?now-now%864e5-back*864e5:warStart(back),end=start+(daily?1:7)*864e5;
   const rows=people.map(m=>{
-    const h=(m.h||[]).filter(x=>x&&x.v&&x.t<end).sort((a,b)=>a.t-b.t),used={};
-    for(let i=1;i<h.length;i++){if(h[i].t<start)continue;
+    const h=(m.h||[]).filter(x=>x&&x.v&&x.t<end).sort((a,b)=>a.t-b.t),used={};let since=0;
+    for(let i=1;i<h.length;i++){if(h[i].t<start)continue;if(!since)since=h[i-1].t;
       cols.filter(c=>!isPow(c)).forEach(c=>{const d=(h[i-1].v[c]||0)-(h[i].v[c]||0);if(d>0)used[c]=(used[c]||0)+d})}
-    return{n:m.name,list:Object.keys(used).map(c=>show(c)+": "+fmt(c,used[c]))};
+    return{n:m.name+(daily&&since&&since<start?" ("+T("önceki kayıt ","previous save ")+when(since)+")":""),list:Object.keys(used).map(c=>show(c)+": "+fmt(c,used[c]))};
   }).filter(x=>x.list.length).sort((a,b)=>a.n.localeCompare(b.n,"tr"));
   uList.replaceChildren(...(rows.length?rows.map(x=>{const d=el("div");d.style.cssText="border-top:1px solid #66758c;padding:6px 0";d.append(el("b",x.n),el("div",x.list.join(" · ")));return d}):[el("div",T("Harcama görünmüyor.","No spending recorded."))]));
 };

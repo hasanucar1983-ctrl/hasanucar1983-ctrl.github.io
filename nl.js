@@ -1,4 +1,8 @@
 window.NL={
+"📉 Daily and weekly spending":"📉 Verbruik per dag en week",
+"Today":"Vandaag",
+"Yesterday":"Gisteren",
+"previous save ":"vorige invoer ",
 "📉 Weekly spending":"📉 Verbruik per week",
 "This week":"Deze week",
 "Last week":"Vorige week",

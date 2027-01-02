@@ -1,5 +1,9 @@
 // Русский перевод / Rusça çeviri (anahtar: İngilizce metin)
 const RU={
+"📉 Daily and weekly spending":"📉 Расход за день и неделю",
+"Today":"Сегодня",
+"Yesterday":"Вчера",
+"previous save ":"предыдущая запись ",
 "📉 Weekly spending":"📉 Расход за неделю",
 "This week":"Эта неделя",
 "Last week":"Прошлая неделя",
