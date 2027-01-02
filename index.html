@@ -115,7 +115,7 @@ $("save").onclick=async()=>{
     if(!leader){n=o&&o.at&&day(o.at.toMillis())===day(Date.now())?(o.n||0)+1:1;
       }
     const w=week(Date.now()),b=o&&o.bw===w&&o.b?o.b:{...(o?o.v:mine.v)};
-    const h=[...(o&&Array.isArray(o.h)?o.h:[]),{t:Date.now(),v:{...mine.v}}].slice(-30);
+    const h=[...(o&&Array.isArray(o.h)?o.h:[]).filter(e=>day(e.t)!==day(Date.now())),{t:Date.now(),v:{...mine.v}}].slice(-30);
     await ref.set({name:mine.name,v:{...mine.v},p:o?o.v:{},at:firebase.firestore.FieldValue.serverTimestamp(),n,bw:w,b,h,r:mine.r||{}});
     say(T("Kaydedildi.","Saved."));
   }catch(e){if(e.code==="permission-denied"&&!leader)say(T("Kaydedilemedi: izin verilmedi. Yöneticiye haber ver.","Not saved: permission denied. Please tell the leader."));else err(e)}
@@ -331,7 +331,7 @@ const options=sel=>{const old=sel.value;sel.replaceChildren(...cols.map(c=>{cons
 topPick.onchange=()=>{best={w:0,col:topPick.value,list:[]};publish()};
 function chart(){
   const c=hisPick.value,pts=history.filter(x=>x&&x.v&&x.t&&x.v[c]!=null);
-  if(pts.length<2)return hisBox.replaceChildren(el("p",T("Grafik için en az 2 kayıt gerekli. Kaynak girdikçe burada görünecek.","At least 2 entries are needed. It will appear as you save.")));
+  if(pts.length<2)return hisBox.replaceChildren(el("p",T("Grafik için en az 2 farklı günde kayıt gerekli.","Entries on at least 2 different days are needed.")));
   const vals=pts.map(x=>x.v[c]),lo=Math.min(...vals),hi=Math.max(...vals),W=300,H=120;
   const xy=vals.map((v,i)=>[8+i*(W-16)/(vals.length-1),H-8-(hi===lo?.5:(v-lo)/(hi-lo))*(H-16)]);
   const ns="http://www.w3.org/2000/svg",make=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
@@ -342,7 +342,7 @@ function chart(){
     el("small",date(pts[0].t)+" → "+date(pts[pts.length-1].t)+" · "+T("Son: ","Latest: ")+fmt(c,vals[vals.length-1])));
 }
 hisPick.onchange=chart;
-his.ontoggle=()=>{options(hisPick);chart()};
+his.ontoggle=()=>{options(hisPick);if(!hisPick.dataset.set){const p=cols.find(isPow);if(p){hisPick.value=p;hisPick.dataset.set=1}}chart()};
 auth.onAuthStateChanged(async u=>{
   event=best=null;ready=admin=false;history=[];evName.value=evTime.value="";his.open=false;hisBox.replaceChildren();
   evEdit.hidden=topPick.hidden=true;ev.hidden=top.hidden=true;
@@ -535,6 +535,7 @@ let saved={},lead=false,dirty=false;
 const key=c=>name(c).trim().toLocaleLowerCase("tr");
 const rate=(c,r)=>{const k=key(c);if(r&&k==="beceri bileti"&&r.s>0)return 225*5/r.s;if(r&&k==="binek anahtarı"&&r.mc>0)return 600*(r.mn||1)*(1+(r.mx||0)/100)/r.mc;if(r&&k==="yumurta kabuğu"&&r.er>0)return r.er*(1+(r.ex||0)/100)/(r.ec||100);return saved[k]??DEF[k]??0};
 const points=(v,r)=>Math.round(cols.filter(c=>key(c)!=="güç puanı").reduce((s,c)=>s+(v[c]||0)*(key(c)==="çekiç"&&rate(c,r)>0?Math.max(4,rate(c,r)):rate(c,r)),0));
+window.qPoints=points;
 edit.append(el("p",T("1 adet kaynak kaç puan eder? (0 = sayılmaz)","Points for 1 unit of each resource (0 = ignored)")),fields,
   btn(T("Puan değerlerini kaydet","Save point values"),()=>{
     const r={...saved};fields.querySelectorAll("input").forEach(i=>r[i.dataset.k]=Math.max(0,+i.value||0));
@@ -774,6 +775,84 @@ auth.onAuthStateChanged(async u=>{
     stops.push(db.collection("members").onSnapshot(q=>{people=q.docs.map(x=>({id:x.id,name:x.data().name}));draw()},err));
     stops.push(db.collection("attend").onSnapshot(q=>{seen={};q.docs.forEach(x=>seen[x.id]={id:x.id,...x.data()});draw()},err));
     timers.push(setInterval(draw,6e4));
+  }catch(e){err(e)}
+});
+})();
+</script>
+<script>
+(()=>{
+const css="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
+const when=t=>new Date(t).toLocaleDateString(LOC,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
+const section=title=>{const box=el("details"),head=el("summary",title),body=el("div");box.style.cssText=css;head.style.fontWeight="700";box.append(head,body);box.hidden=true;return[box,head,body]};
+const chatHead=document.querySelector("#chat>summary"),chatTitle=chatHead.textContent;
+const [sBox,sHead,sBody]=section(""),[wBox,,wBody]=section(T("🏆 Savaş sonuçları","🏆 War results"));
+document.getElementById("admin").append(sBox,wBox);
+const who=el("select"),which=el("select"),pts=el("input"),out=el("div");
+[[0,T("Bu savaş (ya da son biten)","This war (or the last one)")],[1,T("Bir önceki savaş","The war before")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;which.append(o)});
+pts.inputMode="numeric";pts.placeholder=T("Gerçek puan, ör. 288954","Actual points, e.g. 288954");
+const warStart=back=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-((d.getUTCDay()+5)%7+7*back)*864e5};
+let stops=[],timers=[],people=[],seen={},results={},note="";
+const drawSeen=()=>{
+  sBox.dataset.on="1";
+  if(!note){sHead.textContent=T("👁 Duyuruyu gören: duyuru yok","👁 Announcement views: no announcement");sBody.replaceChildren();return}
+  const yes=people.filter(m=>seen[m.id]&&seen[m.id].ack===note),no=people.filter(m=>!yes.includes(m));
+  sHead.textContent=T("👁 Duyuruyu gören: ","👁 Saw the announcement: ")+yes.length+" / "+people.length;
+  sBody.replaceChildren(el("b",T("Görmeyenler","Not seen yet")),...(no.length?no.map(m=>el("div",m.name)):[el("div",T("Herkes gördü.","Everyone has seen it."))]),el("b",T("Görenler","Seen")),...yes.map(m=>el("div",m.name)));
+};
+const drawWars=()=>{
+  const cur=who.value;
+  who.replaceChildren(...people.slice().sort((a,b)=>a.name.localeCompare(b.name,"tr")).map(m=>{const o=el("option",m.name);o.value=m.id;return o}));
+  if(people.some(m=>m.id===cur))who.value=cur;
+  out.replaceChildren(...Object.keys(results).sort().reverse().flatMap(k=>{
+    const rows=Object.entries(results[k]).sort((a,b)=>b[1].real-a[1].real);
+    if(!rows.length)return[];
+    return[el("b",T("Savaş: ","War of ")+when(Date.parse(k))),...rows.map(([id,r],i)=>{
+      const row=el("div",(i+1)+". "+r.n+" — "+T("gerçek ","actual ")+num(r.real)+" · "+T("tahmin ","estimate ")+num(r.est)+(r.est>0?" (%"+Math.round(r.real/r.est*100)+")":"")+" "),x=el("button","✕");
+      x.type="button";x.style.cssText="font-size:12px;padding:0 6px";
+      x.onclick=()=>{if(confirm(T("Bu sonuç silinsin mi?","Delete this result?"))){const w={...results,[k]:{...results[k]}};delete w[k][id];db.doc("config/results").set({w}).catch(err)}};
+      row.append(x);return row})];
+  }));
+};
+const keep=btn(T("Sonucu kaydet","Save result"),()=>{
+  const m=people.find(x=>x.id===who.value),real=unshort(pts.value);
+  if(!m||!(real>0))return say(T("Üye seç ve puanı yaz.","Pick a member and enter the points."));
+  const start=warStart(+which.value),k=new Date(start).toISOString().slice(0,10),h=m.h||[];
+  const e=h.find(x=>x.t>=start&&x.t<start+6*864e5)||h.filter(x=>x.t<start).pop();
+  const est=window.qPoints?window.qPoints(e?e.v:m.v||{},m.r):0;
+  const w={...results,[k]:{...results[k],[m.id]:{n:m.name,real,est}}};
+  Object.keys(w).sort().reverse().slice(8).forEach(x=>delete w[x]);
+  db.doc("config/results").set({w}).then(()=>{pts.value="";say(T("Sonuç kaydedildi.","Result saved."))},err);
+});
+keep.type="button";
+wBody.append(el("p",T("Savaş bitince üyenin oyundaki gerçek puanını yaz.","After a war, enter the member's actual points from the game.")),which,who,pts,keep,out);
+let me=null,unreadStop=null,lastMsgs=[];
+const readKey=()=>"chatRead_"+(me&&me.uid);
+const unread=()=>{
+  const chat=document.getElementById("chat");let last=0;try{last=+localStorage.getItem(readKey())||0}catch(e){}
+  const newest=lastMsgs.reduce((n,m)=>Math.max(n,m.t),0);
+  if(chat.open&&newest>last){last=newest;try{localStorage.setItem(readKey(),newest)}catch(e){}}
+  const n=me?lastMsgs.filter(m=>m.uid!==me.uid&&m.t>last).length:0;
+  chatHead.textContent=chatTitle+(n?"  🔴 "+(n>=50?"50+":n):"");
+};
+document.getElementById("chat").addEventListener("toggle",unread);
+const ack=async()=>{
+  if(!me||!note||document.hidden)return;
+  try{const ref=db.doc("attend/"+me.uid),d=await ref.get();if(d.exists&&d.data().ack!==note)await ref.update({ack:note})}catch(e){}
+};
+document.addEventListener("visibilitychange",ack);
+auth.onAuthStateChanged(async u=>{
+  me=u;stops.forEach(s=>s());timers.forEach(clearTimeout);stops=[];timers=[];people=[];seen={};results={};note="";lastMsgs=[];
+  sBox.hidden=wBox.hidden=true;unread();
+  if(!u)return;
+  const watch=(ref,fn,bad=()=>{})=>stops.push(ref.onSnapshot(fn,bad));
+  watch(db.collection("chat").orderBy("at","desc").limit(50),q=>{lastMsgs=q.docs.map(d=>{const m=d.data();return{uid:m.uid,t:m.at?m.at.toMillis():0}});unread()});
+  watch(db.doc("config/note"),s=>{note=s.exists&&s.data().text||"";ack();timers.push(setTimeout(ack,5000),setTimeout(ack,30000));if(!sBox.hidden)drawSeen()});
+  try{
+    if(!(await db.doc("admins/"+u.uid).get()).exists||auth.currentUser!==u)return;
+    sBox.hidden=wBox.hidden=false;
+    watch(db.collection("members"),q=>{people=q.docs.map(x=>({id:x.id,...x.data()}));drawSeen();drawWars()},err);
+    watch(db.collection("attend"),q=>{seen={};q.docs.forEach(x=>seen[x.id]=x.data());drawSeen()},err);
+    watch(db.doc("config/results"),s=>{results=s.exists&&s.data().w||{};drawWars()},err);
   }catch(e){err(e)}
 });
 })();
