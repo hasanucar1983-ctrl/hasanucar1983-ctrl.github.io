@@ -733,11 +733,48 @@ auth.onAuthStateChanged(async u=>{
       box.hidden=false;
       stops.push(db.collection("members").onSnapshot(q=>{ids=new Set(q.docs.map(x=>x.id));draw()},err));
       stops.push(db.collection("attend").onSnapshot(q=>{asks=q.docs.map(x=>({id:x.id,...x.data()}));draw()},err));
-    }else if(u.email&&!(await db.doc("members/"+u.uid).get()).exists){
-      const ref=db.doc("attend/"+u.uid),old=await ref.get();
-      if(!old.exists)await ref.set({name:u.email.slice(0,30),mail:u.email,yes:false,new:true,at:firebase.firestore.FieldValue.serverTimestamp()});
     }
   }catch(e){}
+});
+})();
+</script>
+<script>
+(()=>{
+const box=el("details"),head=el("summary"),list=el("div");
+box.style.cssText="margin:12px 0";head.style.fontWeight="700";box.append(head,list);box.hidden=true;
+document.getElementById("admin").append(box);
+const stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
+let stops=[],timers=[],seen={},people=null;
+const draw=()=>{
+  if(!people)return;
+  const now=Date.now(),rows=new Map(people.map(m=>[m.id,m.name]));
+  Object.values(seen).forEach(a=>{if(a.new&&!rows.has(a.id))rows.set(a.id,a.mail||a.name)});
+  const all=[...rows].map(([id,n])=>{const a=seen[id],t=!a||a.seen===undefined?0:a.seen?a.seen.toMillis():now;return{n,t,on:t&&now-t<3e5}}).sort((a,b)=>b.t-a.t);
+  head.textContent="🟢 Online: "+all.filter(x=>x.on).length+" · ⚪ Offline: "+all.filter(x=>!x.on).length;
+  list.replaceChildren(...all.map(x=>el("div",x.on?"🟢 "+x.n:"⚪ "+x.n+(x.t?T(" · son görülme "," · last seen ")+new Date(x.t).toLocaleString(LOC,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""))));
+};
+const beat=async u=>{
+  if(document.hidden||auth.currentUser!==u)return;
+  try{
+    const ref=db.doc("attend/"+u.uid),old=await ref.get();
+    if(old.exists){await ref.update({seen:stamp()});return}
+    const member=(await db.doc("members/"+u.uid).get()).exists;
+    if(u.email)await ref.set({name:u.email.slice(0,30),mail:u.email,yes:false,new:!member,at:stamp(),seen:stamp()});
+  }catch(e){}
+};
+let me=null;
+document.addEventListener("visibilitychange",()=>{if(me)beat(me)});
+auth.onAuthStateChanged(async u=>{
+  me=u;stops.forEach(s=>s());timers.forEach(clearInterval);stops=[];timers=[];seen={};people=null;box.hidden=true;list.replaceChildren();
+  if(!u)return;
+  beat(u);timers.push(setInterval(()=>beat(u),12e4));
+  try{
+    if(!(await db.doc("admins/"+u.uid).get()).exists||auth.currentUser!==u)return;
+    box.hidden=false;
+    stops.push(db.collection("members").onSnapshot(q=>{people=q.docs.map(x=>({id:x.id,name:x.data().name}));draw()},err));
+    stops.push(db.collection("attend").onSnapshot(q=>{seen={};q.docs.forEach(x=>seen[x.id]={id:x.id,...x.data()});draw()},err));
+    timers.push(setInterval(draw,6e4));
+  }catch(e){err(e)}
 });
 })();
 </script>
