@@ -11,7 +11,7 @@ button{font-weight:700;margin:4px 4px 4px 0}label{display:block;margin:8px 0}lab
 #msg{margin:0}#msg:not(:empty){position:fixed;left:12px;right:12px;bottom:12px;z-index:9;background:#1b2430;border:2px solid #ff8a4c;border-radius:10px;padding:12px;max-height:40vh;overflow:auto;cursor:pointer}
 #note{border:2px solid #ff8a4c;padding:10px;white-space:pre-wrap}[hidden]{display:none!important}a{color:#ff8a4c}
 </style></head><body>
-<select id="lang" style="float:right" aria-label="Language"><option value="tr">TR</option><option value="en">EN</option><option value="ru">RU</option></select><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20220%22%20width%3D%22200%22%20height%3D%22220%22%3E%3Cpath%20d%3D%22M100%206%20188%2036v70c0%2054-38%2088-88%20108C50%20194%2012%20160%2012%20106V36z%22%20fill%3D%22%231b2430%22%20stroke%3D%22%23ff8a4c%22%20stroke-width%3D%229%22/%3E%3Cg%20transform%3D%22rotate%28-35%20100%2072%29%22%3E%3Crect%20x%3D%2293%22%20y%3D%2258%22%20width%3D%2214%22%20height%3D%2274%22%20rx%3D%224%22%20fill%3D%22%23c9a27a%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2234%22%20width%3D%2268%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23f1f3f6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M58%20112h96v12c-18%202-30%209-32%2022l8%2014H78l8-14c-2-12-16-22-40-26v-8z%22%20fill%3D%22%23ffd24c%22/%3E%3Ctext%20x%3D%22100%22%20y%3D%22191%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23f1f3f6%22%3EQOPS%3C/text%3E%3C/svg%3E" alt="QOPS klan logosu" style="display:block;width:120px;margin:0 auto">
+<select id="lang" style="float:right" aria-label="Language"><option value="tr">TR</option><option value="en">EN</option><option value="ru">RU</option><option value="nl">NL</option><option value="it">IT</option></select><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20220%22%20width%3D%22200%22%20height%3D%22220%22%3E%3Cpath%20d%3D%22M100%206%20188%2036v70c0%2054-38%2088-88%20108C50%20194%2012%20160%2012%20106V36z%22%20fill%3D%22%231b2430%22%20stroke%3D%22%23ff8a4c%22%20stroke-width%3D%229%22/%3E%3Cg%20transform%3D%22rotate%28-35%20100%2072%29%22%3E%3Crect%20x%3D%2293%22%20y%3D%2258%22%20width%3D%2214%22%20height%3D%2274%22%20rx%3D%224%22%20fill%3D%22%23c9a27a%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2234%22%20width%3D%2268%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23f1f3f6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M58%20112h96v12c-18%202-30%209-32%2022l8%2014H78l8-14c-2-12-16-22-40-26v-8z%22%20fill%3D%22%23ffd24c%22/%3E%3Ctext%20x%3D%22100%22%20y%3D%22191%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2230%22%20fill%3D%22%23f1f3f6%22%3EQOPS%3C/text%3E%3C/svg%3E" alt="QOPS klan logosu" style="display:block;width:120px;margin:0 auto">
 <h1></h1><p id="msg" role="status"></p>
 <section id="login"><label><span data-t="E-posta|Email"></span><input id="mail" type="email"></label>
 <label><span data-t="Şifre (en az 6 karakter)|Password (min. 6 characters)"></span><input id="pass" type="password"></label>
@@ -24,14 +24,16 @@ button{font-weight:700;margin:4px 4px 4px 0}label{display:block;margin:8px 0}lab
 <div class="lead" hidden><select id="pick"></select><input id="num" type="number" min="0"><button id="goal" data-t="Hedef koy|Set goal"></button>
 <h2 data-t="Kaynak başlıkları|Resource names"></h2><div id="heads"></div><input id="res" maxlength="30"><button id="add" data-t="Kaynak ekle|Add resource"></button></div></div></section>
 <p><a href="gizlilik.html" data-t="Gizlilik politikası|Privacy policy"></a></p>
-<script src="ru.js?v=2"></script>
+<script src="nl.js?v=1"></script>
+<script src="it.js?v=1"></script>
+<script src="ru.js?v=3"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyALn7cuN-agxY51OILxb0VeJ3nGtl0guwg",authDomain:"forgemaster-kaynak-takibi.firebaseapp.com",projectId:"forgemaster-kaynak-takibi",appId:"1:774939653463:web:ed35e2cd1510deac463a12"});
 const auth=firebase.auth(),db=firebase.firestore(),$=id=>document.getElementById(id);
-let en=false;try{en=["en","ru"].includes(localStorage.getItem("lang"))}catch(e){}
+let en=false;try{en=["en","ru","nl","it"].includes(localStorage.getItem("lang"))}catch(e){}
 const T=(a,b)=>en?R(b):a;
 const EN={"çekiç":"Hammer","altın":"Gold","elmas":"Gem","yumurta":"Egg","beceri bileti":"Skill ticket","zindan anahtarı":"Dungeon key","birleştirilecek beceri":"Skills to merge","binek anahtarı":"Mount key","binek birleştirme":"Mount merge","yumurta kabuğu":"Eggshell","birleştirilecek yumurta":"Eggs to merge","yeşil tüp":"Green potion","güç puanı":"Power"};
 let cols=["Çekiç","Altın","Elmas","Yumurta","Beceri bileti","Zindan anahtarı"],labels={},goals={},roles={},mine={name:"",v:{}},members=[],stops=[],leader=false,key=null,asc=false;
@@ -40,7 +42,7 @@ const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;re
 let sayTimer;
 const say=x=>{clearTimeout(sayTimer);$("msg").textContent=x;if(x)sayTimer=setTimeout(()=>$("msg").textContent="",12000)};
 const err=e=>say(T("İşlem yapılamadı: ","Something went wrong: ")+(e.code||e.message));
-const LOC=LANG==="ru"?"ru-RU":en?"en-GB":"tr",pct=p=>en?p+R("%"):"%"+p;
+const LOC={ru:"ru-RU",nl:"nl-NL",it:"it-IT",en:"en-GB"}[LANG]||"tr",pct=p=>en?p+R("%"):"%"+p;
 const num=n=>(n||0).toLocaleString(LOC);
 // Güç puanı oyundaki gibi yazılır: 51.1b
 const isPow=c=>!!c&&name(c).trim().toLocaleLowerCase("tr")==="güç puanı";
@@ -148,7 +150,7 @@ auth.onAuthStateChanged(async u=>{
 });
 </script><script>
 (()=>{
-let en=false;try{en=["en","ru"].includes(localStorage.getItem("lang"))}catch(e){}
+let en=false;try{en=["en","ru","nl","it"].includes(localStorage.getItem("lang"))}catch(e){}
 const box=document.createElement("details"),head=document.createElement("summary"),text=document.createElement("p"),edit=document.createElement("div"),area=document.createElement("textarea"),ok=document.createElement("button");
 head.textContent=en?R("📜 Clan rules"):"📜 Klan kuralları";head.style.fontWeight="700";
 box.style.cssText="background:#323f52;border-radius:8px;padding:12px;margin:12px 0";
@@ -174,7 +176,7 @@ auth.onAuthStateChanged(async u=>{
 </script>
 <script>
 (()=>{
-let en=false;try{en=["en","ru"].includes(localStorage.getItem("lang"))}catch(e){}
+let en=false;try{en=["en","ru","nl","it"].includes(localStorage.getItem("lang"))}catch(e){}
 const V="https://www.gstatic.com/firebasejs/13.5.1/";
 const ITEMS={"yumurta kabuğu":"eggshell","çekiç":"hammer","beceri bileti":"skillTicket","binek anahtarı":"mountKey","yeşil tüp":"greenPotion","güç puanı":"power","altın":"coins","elmas":"gems"};
 const PROMPT=`These are screenshots from the mobile game Forge Master. Find the counter next to each of these icons:
@@ -551,7 +553,7 @@ function draw(){
   const u=new Date().getUTCDay(),d=u===1?1:u===0?6:u-1;
   const todays=d===6?[]:members.map(m=>({n:m.name+forge(m),p:Math.round(cols.filter(c=>WAR[d].includes(key(c))).reduce((s,c)=>s+(m.v[c]||0)*dayRate(c,m.r,d),0))})).sort((a,b)=>b.p-a.p);
   const title=t=>{const h=el("h3",t);h.style.margin="12px 0 4px";return h};
-  list.replaceChildren(title(d===6?T("⚔️ Bugün dövüş günü: kaynak puanı yok","⚔️ Fight day today: no resource points"):(u===1?T("⚔️ 1. gün (yarın) toplanabilecek puan","⚔️ Points available on day 1 (tomorrow)"):(LANG==="ru"?"⚔️ Доступно очков сегодня (день "+d+")":T("⚔️ Bugün (gün "+d+") toplanabilecek puan","⚔️ Points available today (day "+d+")")))),
+  list.replaceChildren(title(d===6?T("⚔️ Bugün dövüş günü: kaynak puanı yok","⚔️ Fight day today: no resource points"):(u===1?T("⚔️ 1. gün (yarın) toplanabilecek puan","⚔️ Points available on day 1 (tomorrow)"):(OTHER?R("⚔️ Points available today (day ")+d+")":T("⚔️ Bugün (gün "+d+") toplanabilecek puan","⚔️ Points available today (day "+d+")")))),
     ...todays.map((x,i)=>el("div",(i+1)+". "+x.n+" — "+num(x.p))),
     ...(d===6?[]:[el("b",T("Klan toplamı: ","Clan total: ")+num(todays.reduce((s,x)=>s+x.p,0)))]),
     title(T("📅 Bu haftanın toplam puanı","📅 Total points this week")),el("p",T("Kaba tahmin: girilen kaynakların tamamı kullanılırsa.","Rough estimate: if all entered resources are used.")),
@@ -575,7 +577,7 @@ function drawWho(){
     const today=d===6?0:Math.round(cols.filter(c=>WAR[d].includes(key(c))).reduce((s,c)=>s+(v[c]||0)*dayRate(c,m.r,d),0));
     const info=[["fl",T("Demirhane seviyesi","Forge level")],["sl",T("Beceri çağırma seviyesi","Skill summon level")],["ml",T("Binek çağırma seviyesi","Mount summon level")],["pl",T("Evcil hayvan çağırma seviyesi","Pet summon level")],["s",T("Beceri Çağır x5 (bilet)","Skill Summon x5 (tickets)")],["mc",T("Binek Çağır (anahtar)","Mount Summon (keys)")],["mn",T("Binek çağırma adedi","Mounts per summon")],["mx",T("Ekstra binek şansı %","Extra mount chance %")],["ec",T("Yumurta Çağır x1 (kabuk)","Egg Summon x1 (shells)")],["ex",T("Ekstra yumurta şansı %","Extra egg chance %")],["er",T("Yumurta türü puanı","Egg rarity points")]];
     p.append(h,row(T("Son giriş","Last entry"),m.at?m.at.toDate().toLocaleString(LOC,{dateStyle:"short",timeStyle:"short"}):"—"),
-      head(T("Puan","Points")),row(d===6?T("Bugün (dövüş günü)","Today (fight day)"):(LANG==="ru"?"День "+d:T("Gün "+d,"Day "+d)),num(today)),row(T("Bu hafta toplam","This week in total"),num(points(v,m.r))),
+      head(T("Puan","Points")),row(d===6?T("Bugün (dövüş günü)","Today (fight day)"):(OTHER?R("Day ")+d:T("Gün "+d,"Day "+d)),num(today)),row(T("Bu hafta toplam","This week in total"),num(points(v,m.r))),
       head(T("Kaynaklar","Resources")),...cols.map(c=>row(show(c),v[c]==null?"—":fmt(c,v[c]))),
       head(T("Savaş bilgileri","War info")),...info.map(([k,t])=>row(t,r[k]?num(r[k]):"—")));
     return p}));
@@ -619,7 +621,7 @@ function mineDraw(){
   const u=new Date().getUTCDay(),war=u!==1,d=u===0?6:war?u-1:1;
   const head=el("b",!war?T("⚔️ Savaş arası — 1. günde toplayacağım puan: ","⚔️ War break — my points on day 1: ")+num(sum(1))
     :d===6?T("⚔️ Gün 6 (dövüş): kaynaklardan puan hesaplanmaz.","⚔️ Day 6 (fight): no points from resources.")
-    :(LANG==="ru"?"⚔️ Сколько очков я могу набрать сегодня (день "+d+"): ":T("⚔️ Bugün (gün "+d+") toplayabileceğim puan: ","⚔️ Points I can collect today (day "+d+"): "))+num(sum(d)));
+    :(OTHER?R("⚔️ Points I can collect today (day ")+d+"): ":T("⚔️ Bugün (gün "+d+") toplayabileceğim puan: ","⚔️ Points I can collect today (day "+d+"): "))+num(sum(d)));
   const lines=d===6?[]:onDay(d).filter(x=>x.have>0).map(x=>el("div",show(x.c)+": "+num(x.have)+" → "+(x.r>0?num(Math.round(x.have*x.r)):T("hesaplanamıyor","not calculated"))));
   if(d<6&&!lines.length)lines.push(el("div",T("Bugün puan veren kaynaklarından girdiğin yok.","You have not entered any resource that scores today.")));
   const week=el("small",T("Günlere göre: ","By day: ")+[1,2,3,4,5].map(i=>i+T(". gün ",": ")+num(sum(i))).join(" · ")+T(" (aynı kaynak birden fazla günde sayılır, toplama)"," (the same resource appears on several days; do not add them up)"));
@@ -752,7 +754,7 @@ const draw=()=>{
   const now=Date.now(),rows=new Map(people.map(m=>[m.id,m.name]));
   Object.values(seen).forEach(a=>{if(a.new&&!rows.has(a.id))rows.set(a.id,a.mail||a.name)});
   const all=[...rows].map(([id,n])=>{const a=seen[id],t=!a||a.seen===undefined?0:a.seen?a.seen.toMillis():now;return{n,t,on:t&&now-t<3e5}}).sort((a,b)=>b.t-a.t);
-  head.textContent="🟢 "+(LANG==="ru"?"Онлайн":"Online")+": "+all.filter(x=>x.on).length+" · ⚪ "+(LANG==="ru"?"Офлайн":"Offline")+": "+all.filter(x=>!x.on).length;
+  head.textContent="🟢 "+R("Online")+": "+all.filter(x=>x.on).length+" · ⚪ "+R("Offline")+": "+all.filter(x=>!x.on).length;
   list.replaceChildren(...all.map(x=>el("div",x.on?"🟢 "+x.n:"⚪ "+x.n+(x.t?T(" · son görülme "," · last seen ")+new Date(x.t).toLocaleString(LOC,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):""))));
 };
 const beat=async u=>{

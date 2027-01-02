@@ -1,5 +1,7 @@
 // Русский перевод / Rusça çeviri (anahtar: İngilizce metin)
 const RU={
+"Online":"Онлайн",
+"Offline":"Офлайн",
 "Skill summon level (Lv.)":"Уровень призыва навыков (ур.)",
 "Mount summon level (Lv.)":"Уровень призыва маунтов (ур.)",
 "Pet summon level (Lv.)":"Уровень призыва питомцев (ур.)",
@@ -246,4 +248,5 @@ const RU={
 "Power": "Сила"
 };
 let LANG="tr";try{LANG=localStorage.getItem("lang")||"tr"}catch(e){}
-const R=s=>LANG==="ru"&&Object.prototype.hasOwnProperty.call(RU,s)?RU[s]:s;
+const OTHER={ru:RU,nl:window.NL,it:window.IT}[LANG];
+const R=s=>OTHER&&Object.prototype.hasOwnProperty.call(OTHER,s)?OTHER[s]:s;
