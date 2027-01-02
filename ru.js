@@ -1,5 +1,10 @@
 // Русский перевод / Rusça çeviri (anahtar: İngilizce metin)
 const RU={
+"📉 Weekly spending":"📉 Расход за неделю",
+"This week":"Эта неделя",
+"Last week":"Прошлая неделя",
+"Resources that went down between members' saves. It does not show which day they were spent.":"Ресурсы, количество которых уменьшилось между записями участников. День расхода не показывается.",
+"No spending recorded.":"Расход не зафиксирован.",
 "Online":"Онлайн",
 "Offline":"Офлайн",
 "Skill summon level (Lv.)":"Уровень призыва навыков (ур.)",

@@ -24,9 +24,9 @@ button{font-weight:700;margin:4px 4px 4px 0}label{display:block;margin:8px 0}lab
 <div class="lead" hidden><select id="pick"></select><input id="num" type="number" min="0"><button id="goal" data-t="Hedef koy|Set goal"></button>
 <h2 data-t="Kaynak başlıkları|Resource names"></h2><div id="heads"></div><input id="res" maxlength="30"><button id="add" data-t="Kaynak ekle|Add resource"></button></div></div></section>
 <p><a href="gizlilik.html" data-t="Gizlilik politikası|Privacy policy"></a></p>
-<script src="nl.js?v=1"></script>
-<script src="it.js?v=1"></script>
-<script src="ru.js?v=3"></script>
+<script src="nl.js?v=2"></script>
+<script src="it.js?v=2"></script>
+<script src="ru.js?v=4"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -794,6 +794,21 @@ const who=el("select"),which=el("select"),pts=el("input"),out=el("div");
 [[0,T("Bu savaş (ya da son biten)","This war (or the last one)")],[1,T("Bir önceki savaş","The war before")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;which.append(o)});
 pts.inputMode="numeric";pts.placeholder=T("Gerçek puan, ör. 288954","Actual points, e.g. 288954");
 const warStart=back=>{const d=new Date();return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-((d.getUTCDay()+5)%7+7*back)*864e5};
+const [uBox,,uBody]=section(T("📉 Haftalık harcama","📉 Weekly spending")),uWeek=el("select"),uList=el("div");
+[[0,T("Bu hafta","This week")],[1,T("Geçen hafta","Last week")]].forEach(([v,t])=>{const o=el("option",t);o.value=v;uWeek.append(o)});
+uBody.append(el("p",T("Üyelerin kayıtlarında azalan kaynaklar. Hangi gün harcandığını göstermez.","Resources that went down between members' saves. It does not show which day they were spent.")),uWeek,uList);
+document.getElementById("admin").append(uBox);
+const drawSpent=()=>{
+  const start=warStart(+uWeek.value),end=start+7*864e5;
+  const rows=people.map(m=>{
+    const h=(m.h||[]).filter(x=>x&&x.v&&x.t<end).sort((a,b)=>a.t-b.t),used={};
+    for(let i=1;i<h.length;i++){if(h[i].t<start)continue;
+      cols.filter(c=>!isPow(c)).forEach(c=>{const d=(h[i-1].v[c]||0)-(h[i].v[c]||0);if(d>0)used[c]=(used[c]||0)+d})}
+    return{n:m.name,list:Object.keys(used).map(c=>show(c)+": "+fmt(c,used[c]))};
+  }).filter(x=>x.list.length).sort((a,b)=>a.n.localeCompare(b.n,"tr"));
+  uList.replaceChildren(...(rows.length?rows.map(x=>{const d=el("div");d.style.cssText="border-top:1px solid #66758c;padding:6px 0";d.append(el("b",x.n),el("div",x.list.join(" · ")));return d}):[el("div",T("Harcama görünmüyor.","No spending recorded."))]));
+};
+uWeek.onchange=drawSpent;
 let stops=[],timers=[],people=[],seen={},results={},note="";
 const drawSeen=()=>{
   sBox.dataset.on="1";
@@ -845,15 +860,15 @@ const ack=async()=>{
 document.addEventListener("visibilitychange",ack);
 auth.onAuthStateChanged(async u=>{
   me=u;stops.forEach(s=>s());timers.forEach(clearTimeout);stops=[];timers=[];people=[];seen={};results={};note="";lastMsgs=[];
-  sBox.hidden=wBox.hidden=true;unread();
+  sBox.hidden=wBox.hidden=uBox.hidden=true;unread();
   if(!u)return;
   const watch=(ref,fn,bad=()=>{})=>stops.push(ref.onSnapshot(fn,bad));
   watch(db.collection("chat").orderBy("at","desc").limit(50),q=>{lastMsgs=q.docs.map(d=>{const m=d.data();return{uid:m.uid,t:m.at?m.at.toMillis():0}});unread()});
   watch(db.doc("config/note"),s=>{note=s.exists&&s.data().text||"";ack();timers.push(setTimeout(ack,5000),setTimeout(ack,30000));if(!sBox.hidden)drawSeen()});
   try{
     if(!(await db.doc("admins/"+u.uid).get()).exists||auth.currentUser!==u)return;
-    sBox.hidden=wBox.hidden=false;
-    watch(db.collection("members"),q=>{people=q.docs.map(x=>({id:x.id,...x.data()}));drawSeen();drawWars()},err);
+    sBox.hidden=wBox.hidden=uBox.hidden=false;
+    watch(db.collection("members"),q=>{people=q.docs.map(x=>({id:x.id,...x.data()}));drawSeen();drawWars();drawSpent()},err);
     watch(db.collection("attend"),q=>{seen={};q.docs.forEach(x=>seen[x.id]=x.data());drawSeen()},err);
     watch(db.doc("config/results"),s=>{results=s.exists&&s.data().w||{};drawWars()},err);
   }catch(e){err(e)}

@@ -1,4 +1,9 @@
 window.NL={
+"📉 Weekly spending":"📉 Verbruik per week",
+"This week":"Deze week",
+"Last week":"Vorige week",
+"Resources that went down between members' saves. It does not show which day they were spent.":"Grondstoffen die tussen de invoeren van leden zijn gedaald. De dag van verbruik wordt niet getoond.",
+"No spending recorded.":"Geen verbruik geregistreerd.",
 "Skill summon level (Lv.)": "Oproepniveau vaardigheden (Lv.)",
 "Mount summon level (Lv.)": "Oproepniveau rijdieren (Lv.)",
 "Pet summon level (Lv.)": "Oproepniveau huisdieren (Lv.)",

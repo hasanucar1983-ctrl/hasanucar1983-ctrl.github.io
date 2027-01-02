@@ -1,4 +1,9 @@
 window.IT={
+"📉 Weekly spending":"📉 Spesa settimanale",
+"This week":"Questa settimana",
+"Last week":"Settimana scorsa",
+"Resources that went down between members' saves. It does not show which day they were spent.":"Risorse diminuite tra un salvataggio e l'altro. Non mostra in che giorno sono state spese.",
+"No spending recorded.":"Nessuna spesa registrata.",
 "Skill summon level (Lv.)": "Livello evocazione abilità (Lv.)",
 "Mount summon level (Lv.)": "Livello evocazione cavalcature (Lv.)",
 "Pet summon level (Lv.)": "Livello evocazione animali (Lv.)",
